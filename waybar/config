@@ -1,0 +1,156 @@
+{
+    "layer": "top",
+    "position": "top",
+    "height": 35,
+    "spacing": 3,
+    "modules-left": [
+        "hyprland/workspaces",
+        "hyprland/mode",
+        "hyprland/scratchpad",
+        "hyprland/window"
+    ],
+    "modules-center": [
+        "clock"
+    ],
+    "modules-right": [
+        "group/sonido",
+        "custom/botonprueba",
+        "group/hardware",
+        "custom/power"
+    ],
+    "hyprland/workspaces": {
+        "disable-scroll": true,
+        "all-outputs": true,
+        "warp-on-scroll": false,
+        "format": "{name}: {icon}",
+        "format-icons": {
+            "1": "一",
+            "2": "二",
+            "3": "三",
+            "4": "四",
+            "5": "五",
+            "6": "六",
+            "7": "七",
+            "8": "八",
+            "9": "九",
+            "10": "十",
+            "urgent": "",
+            "focused": "",
+            "default": ""
+        }
+    },
+    "hyprland/mode": {
+        "format": "<span style=\"italic\">{}</span>"
+    },
+    "hyprland/scratchpad": {
+        "format": "{icon} {count}",
+        "show-empty": false,
+        "format-icons": ["", ""],
+        "tooltip": false
+    },
+    "hyprland/window": {
+        "separate-outputs": true
+    },
+    "tray": {
+        "spacing": 5
+    },
+    "clock": {
+        "tooltip-format": "<big>{:%Y %B}</big>\n<tt><small>{calendar}</small></tt>",
+        "format-alt": "{:%Y-%m-%d}"
+    },
+    "memory": {
+        "format": "{}% ",
+        "min-length": 7,
+        "max-length": 7
+    },
+    "temperature": {
+        "critical-threshold": 80,
+        "format-critical": "{temperatureC}°C {icon}",
+        "format": "{temperatureC}°C {icon}",
+        "format-icons": ["❄", "☀", "⚠︎"],
+        "min-length": 7,
+        "max-length": 7
+    },
+    "backlight": {
+        "device": "amdgpu_bl1",
+        "format": "{percent}% {icon}",
+        "format-icons": ["", "", "", "", "", "", "", "", ""],
+        "min-length": 7,
+        "max-length": 7
+    },
+    "battery": {
+        "states": {
+            "good": 95,
+            "warning": 30,
+            "critical": 15
+        },
+        "format": "{capacity}% {icon}",
+        "format-charging": "{capacity}% {icon}",
+        "format-plugged": "{capacity}% ",
+        "format-icons": ["", "", "", "", ""],
+        "min-length": 7,
+        "max-length": 7
+    },
+    "group/hardware": {
+        "orientation": "horizontal",
+        "modules": [
+            "backlight",
+            "cpu",
+            "temperature",
+            "power-profiles-daemon",
+            "memory",
+            "tray",
+            "battery"
+        ]
+    },
+    "cpu": {
+        "format": "{usage}% ",
+        "interval": 2,
+        "min-length": 6,
+        "max-length": 6,
+        "on-click": "exec kitty htop"
+    },
+    "power-profiles-daemon": {
+        "format": "{icon}",
+        "tooltip": true,
+        "format-icons": {
+            "default": "",
+            "performance": "",
+            "balanced": "",
+            "power-saver": ""
+        }
+    },
+    "pulseaudio": {
+        "format": "{volume}% {icon} {format_source}",
+        "format-muted": " {format_source}",
+        "format-source": "{volume}% ",
+        "format-source-muted": "",
+        "format-icons": {
+            "headphone": "",
+            "default": ["", "", ""]
+        },
+        "on-click": "pavucontrol"
+    },
+    "custom/power": {
+        "format": "",
+        "tooltip-format":"Apagar",
+        "on-click": "~/.config/waybar/scripts/power-menu.sh",
+        "on-click-right": "systemctl poweroff"
+    },
+    "custom/botonprueba": {
+        "format": "☢",
+        "tooltip-format": "Botón de prueba",
+        "on-click": "notify-send '¡Cambiando!' 'Se está actualizando el Hyprsunset.' & /home/firex/.config/hypr/scripts/amarillo.sh"
+    },
+    "custom/cava": {
+        "exec": "~/.config/waybar/cava.sh",
+        "format": "{}"
+    },
+    "group/sonido": {
+        "orientation": "horizontal",
+        "modules": [
+            "custom/cava",
+            "pulseaudio"
+        ]
+    }
+}

@@ -1,0 +1,288 @@
+* {
+    /* `otf-font-awesome` is required to be installed for icons */
+    font-family: FontAwesome, Roboto, Helvetica, Arial, sans-serif;
+    font-size: 13px;
+}
+
+window#waybar {
+    background-color: rgba(43, 48, 59, 1);
+    border-bottom: 3px solid rgba(255, 255, 255, 0.25);
+    color: #ffffff;
+    transition-property: background-color;
+    transition-duration: .5s;
+}
+
+window#waybar.hidden {
+    opacity: 0.2;
+}
+
+
+window#waybar.empty {
+    background-color: transparent;
+}
+
+window#waybar.solo {
+    background-color: transparent;
+}
+
+
+/*window#waybar.termite {
+    background-color: #3F3F3F;
+}
+
+window#waybar.chromium {
+    background-color: #000000;
+    border: none;
+}
+*/
+
+button {
+    /* Use box-shadow instead of border so the text isn't offset */
+    box-shadow: inset 0 -3px transparent;
+    /* Avoid rounded borders under each button name */
+    border: none;
+    border-radius: 0
+}
+
+/* https://github.com/Alexays/Waybar/wiki/FAQ#the-workspace-buttons-have-a-strange-hover-effect */
+button:hover {
+    background: inherit;
+    box-shadow: inset 0 -3px #c7c7c7;
+}
+
+#workspaces button {
+    padding: 0 5px;
+    background: rgba(0, 0, 0, 0.5);
+    color: #ffffff;
+}
+
+#workspaces button:hover {
+    transition: ease-in;
+    transition-duration: 0.2s;
+    background: rgba(255, 255, 255, 0.15);
+}
+
+#workspaces button.focused,
+#workspaces button.active {
+    background-color: rgba(147, 147, 147, 0.5);
+    box-shadow: inset 0 -3px #ffffff;
+}
+
+#workspaces button.urgent {
+    background-color: rgb(255, 4, 0);
+}
+
+#cpu,
+#memory,
+#disk,
+#temperature,
+#backlight,
+#network,
+#wireplumber,
+#custom-media,
+#tray,
+#mode,
+#idle_inhibitor,
+#scratchpad,
+#mpd {
+    padding: 0 10px 1px 10px;
+    color: #ffffff;
+    border-radius: 14px;
+}
+
+#window,
+#workspaces {
+    margin: 0 4px;
+}
+
+/* If workspaces is the leftmost module, omit left margin */
+.modules-left>widget:first-child>#workspaces {
+    margin-left: 0;
+}
+
+/* If workspaces is the rightmost module, omit right margin */
+.modules-right>widget:last-child>#workspaces {
+    margin-right: 0;
+}
+
+#clock {
+    padding: 5px 10px 0 10px;
+    border-radius: 0;
+    background: rgba(0, 0, 0, 1);
+    border-radius: 10px;
+    box-shadow: inset 0 0 0 1px #ffffff;
+    color: #ffffff;
+    font-size: large;
+}
+
+#battery.charging,
+#battery.plugged {
+    color: rgb(38, 255, 0);
+    background-color: transparent;
+}
+
+/* Using steps() instead of linear as a timing function to limit cpu usage */
+#battery.critical:not(.charging) {
+    background-color: rgba(255, 0, 0, 0.5);
+    color: #ffffff;
+    animation-name: blink;
+    animation-duration: 0.5s;
+    animation-timing-function: steps(12);
+    animation-iteration-count: infinite;
+    animation-direction: alternate;
+}
+
+#power-profiles-daemon {
+    padding: 0 10px 1px 10px;
+    border-radius: 14px;
+    color: #ffffff;
+}
+
+#power-profiles-daemon.performance {
+    background-color: rgba(255, 78, 78, 0.5);
+    border-radius: 14px;
+    color: #ffffff;
+}
+
+#power-profiles-daemon.balanced {
+    background-color: rgba(61, 148, 255, 0.5);
+    border-radius: 14px;
+    color: #ffffff;
+}
+
+#power-profiles-daemon.power-saver {
+    background-color: rgba(46, 204, 113, 1);
+    border-radius: 14px;
+    color: #ffffff;
+}
+
+label:focus {
+    background-color: #ffffff;
+}
+
+
+#custom-power {
+    color: rgb(255, 0, 0);
+    padding: 0 12px 0 10px;
+    background-color: rgba(0, 0, 0, 0.5);
+    border-radius: 0;
+    box-shadow: inset 0 0 0 1px #ffffff;
+    /* Sombra interna para el efecto de hover */
+
+}
+
+/* Forzamos a que la batería sea visible y blanca */
+#battery {
+    color: #ffffff;
+    background-color: transparent;
+}
+
+/* Usamos el nombre exacto del grupo definido en el config */
+#hardware {
+    background: rgba(0, 0, 0, 0.5);
+    color: #ffffff;
+    border-radius: 0;
+    padding: 0 10px 0 10px;
+    box-shadow: inset 0 0 0 1px #ffffff;
+}
+
+
+/* Quitamos estilos que puedan ocultar los módulos dentro del grupo */
+#hardware > widget > label {
+    color: #ffffff;
+    margin: 0 2px;
+}
+
+#hardware #memory,
+#hardware #temperature,
+#hardware #battery,
+#hardware > #backlight,
+#hardware > #tray,
+#hardware > #custom-power  {
+    background-color: transparent;
+    border-radius: 0;
+    box-shadow: none;
+    padding: 1px 1px;
+}
+
+#pulseaudio{
+    padding: 10px 0 10px 0;
+}
+
+#pulseaudio.muted {
+    background-color: transparent;
+    color: #000000;
+}
+
+#temperature {
+    background-color: transparent;
+}
+
+#temperature.critical {
+    color: red;
+    animation-name: blink;
+    animation-duration: 0.5s;
+    animation-timing-function: steps(12);
+    animation-iteration-count: infinite;
+    animation-direction: alternate;
+}
+
+#tray>.passive {
+    -gtk-icon-effect: dim;
+}
+
+#tray>.needs-attention {
+    -gtk-icon-effect: highlight;
+    background-color: rgba(235, 77, 75, 1);
+}
+
+#custom-botonprueba {
+    box-shadow: inset 0 0 0 1px white;
+    padding: 0 10px 1px 10px;
+    background-color: rgba(0, 0, 0, 0.5);
+    border-radius: 0;
+    color: #ffffff;
+}
+
+#custom-botonprueba:hover{
+    transition-duration: 0.3s;
+    color: black;
+    background: rgba(255, 255, 255, 0.5);
+}
+
+/* Estilo para el contenedor del grupo */
+#sonido {
+    color: #ffffff;
+    background: rgba(0, 0, 0, 0.5);
+    box-shadow: 0 0 0 1px #ffffff;
+    /* Un gris oscuro tipo Catppuccin */
+    border-radius: 0;
+    /* Bordes muy redondeados */
+    margin: 1px;
+    /* Espacio arriba y abajo */
+    padding: 1px 1px;
+    /* Espacio interno a los lados */
+    transition: background-color 0.3s;
+    /* Sombra interna para el efecto de hover */
+}
+
+/* Opcional: que cambie de color al pasar el mouse */
+#sonido:hover {
+    transition-duration: 0.2s;
+    background-color: rgba(255, 255, 255, 0.5);
+    color: black;
+}
+
+#sonido>#custom-cava,
+#sonido>#pulseaudio {
+    background-color: transparent;
+    color: #000000;
+    border-radius: 0;
+    padding: 0 5px;
+}
+
+/* Quitamos el fondo individual de los módulos dentro del grupo */
+#custom-cava,
+#pulseaudio {
+    padding: 0 5px;
+}

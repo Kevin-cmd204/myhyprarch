@@ -1,0 +1,27 @@
+[general]
+# Número de barras que verás en tu Waybar
+bars = 10
+# Velocidad de actualización (FPS)
+framerate = 25
+# Sensibilidad automática para que las barras no se queden quietas con música suave
+sensitivity = 100
+lower_cutoff_freq = 50
+higher_cutoff_freq = 1000
+
+[input]
+# Usamos PipeWire directamente
+method = pipewire
+source = auto
+
+[output]
+# Formato RAW para que el script de Bash pueda procesarlo
+method = raw
+raw_target = /dev/stdout
+data_format = ascii
+ascii_max_range = 7
+bar_delimiter = 0
+
+[smoothing]
+# Esto hace que el movimiento sea fluido y no de saltos bruscos
+integral = 77
+monstercat = 1
